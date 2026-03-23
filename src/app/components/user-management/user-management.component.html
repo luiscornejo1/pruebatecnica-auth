@@ -1,0 +1,232 @@
+<div class="management-container">
+  <div class="management-box">
+    <!-- PANTALLA DE CUENTA BLOQUEADA TEMPORALMENTE -->
+    <ng-container *ngIf="accountBlocked && bloqueadoTemporalmente">
+      <div class="management-header">
+        <div class="header-title-section">
+          <h2 class="header-title">Gestión de Usuarios</h2>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: center; align-items: center; min-height: 400px; padding: 20px;">
+        <div class="blocked-card" style="
+          background: white;
+          border: 2px dashed #007bff;
+          border-radius: 12px;
+          padding: 40px 30px;
+          text-align: center;
+          max-width: 500px;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);">
+          
+          <!-- Icon -->
+          <div style="font-size: 64px; margin-bottom: 20px; animation: pulse 2s infinite;">🔐</div>
+          
+          <!-- Title -->
+          <h3 style="color: #333; font-size: 24px; font-weight: 600; margin-bottom: 10px;">
+            Cuenta bloqueada temporalmente
+          </h3>
+          
+          <!-- Message -->
+          <p style="color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 25px;">
+            Has excedido el número máximo de intentos fallidos (4). Por seguridad, tu cuenta ha sido bloqueada durante {{ tiempoRestante }} segundos. Intenta nuevamente más tarde.
+          </p>
+          
+          <!-- Timer Display -->
+          <div style="
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            font-weight: 600;">
+            <p style="margin: 0 0 10px 0; font-size: 14px;">Desbloquearse en</p>
+            <p style="margin: 0; font-size: 32px; font-weight: bold;">{{ tiempoRestante }}s</p>
+          </div>
+          
+          <!-- Info Box -->
+          <div style="
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: left;
+            margin-bottom: 25px;">
+            <p style="margin: 0; color: #333; font-size: 13px; line-height: 1.5;">
+              <strong>💡 Consejo:</strong> Asegúrate de ingresar tus credenciales correctamente en tu próximo intento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- PANTALLA DE CUENTA BLOQUEADA PERMANENTEMENTE -->
+    <ng-container *ngIf="accountBlocked && !bloqueadoTemporalmente">
+      <div class="management-header">
+        <div class="header-title-section">
+          <h2 class="header-title" style="color: #dc3545;">Cuenta Bloqueada</h2>
+        </div>
+      </div>
+
+      <div class="blocked-content" style="text-align: center; padding: 40px 20px;">
+        <div style="font-size: 64px; margin-bottom: 20px; color: #dc3545;">🔐</div>
+        
+        <h3 style="color: #333; margin-bottom: 20px; font-weight: 600;">Su Cuenta Está Bloqueada</h3>
+        
+        <div class="alert alert-danger" style="margin-bottom: 30px;">
+          <p style="margin: 0; font-weight: 500;">{{ blockedMessage }}</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+          <p style="margin: 0; color: #666; line-height: 1.6;">
+            Su cuenta ha sido bloqueada por seguridad.
+          </p>
+          <p style="margin: 10px 0 0 0; color: #666;">
+            Por favor, contacte con el área de soporte para desbloquearla.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button 
+            type="button" 
+            class="btn btn-primary"
+            (click)="accountBlocked = false; username = ''; password = ''; error = '';">
+            <i class="icon-back"></i> Volver
+          </button>
+          <a href="#" class="btn btn-secondary">
+            <i class="icon-support"></i> Contactar Soporte
+          </a>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- PANTALLA DE LOGIN NORMAL -->
+    <ng-container *ngIf="!accountBlocked">
+      <!-- Header -->
+      <div class="management-header">
+        <div class="header-title-section">
+          <h2 class="header-title">Gestión de Usuarios</h2>
+          <p class="header-subtitle">Ingresa a tu cuenta</p>
+        </div>
+      </div>
+
+      <!-- Error Alert -->
+      <div *ngIf="error" [class.alert]="true" [class.alert-danger]="credentialsInvalid" [class.alert-warning]="!credentialsInvalid" class="alert-dismissible fade show" role="alert">
+        <div class="alert-content">
+          <strong *ngIf="credentialsInvalid">❌ </strong>
+          <strong *ngIf="!credentialsInvalid">⚠️ </strong>
+          <span>{{ error }}</span>
+        </div>
+        <button type="button" class="btn-close" (click)="error = ''" aria-label="Close"></button>
+      </div>
+
+      <!-- Login Form -->
+      <form (ngSubmit)="login()" class="management-form needs-validation">
+      <!-- Document Type Selector -->
+      <div class="document-selector mb-4">
+        <label class="form-label fw-bold mb-3">Tipo de Documento</label>
+        <div class="button-group">
+          <button 
+            type="button" 
+            class="doc-btn" 
+            [class.active]="documentType === 'DNI'"
+            (click)="documentType = 'DNI'">
+            DNI
+          </button>
+          <button 
+            type="button" 
+            class="doc-btn" 
+            [class.active]="documentType === 'CE'"
+            (click)="documentType = 'CE'">
+            CE
+          </button>
+        </div>
+      </div>
+
+      <!-- Username Field -->
+      <div class="mb-4">
+        <label for="username" class="form-label fw-bold">
+          <i class="icon-user"></i> Usuario
+        </label>
+        <input 
+          type="text" 
+          class="form-control form-control-lg" 
+          [class.is-invalid]="credentialsInvalid"
+          id="username" 
+          [(ngModel)]="username" 
+          name="username"
+          placeholder="Ingresa tu usuario" 
+          [disabled]="loading"
+          (keypress)="handleKeyPress($event)"
+          required>
+      </div>
+
+      <!-- Password Field -->
+      <div class="mb-3">
+        <label for="password" class="form-label fw-bold">
+          <i class="icon-lock"></i> Contraseña
+        </label>
+        <div class="password-input-group">
+          <input 
+            [type]="showPassword ? 'text' : 'password'" 
+            class="form-control form-control-lg"
+            [class.is-invalid]="credentialsInvalid"
+            id="password" 
+            [(ngModel)]="password" 
+            name="password"
+            placeholder="Ingresa tu contraseña" 
+            [disabled]="loading"
+            (keypress)="handleKeyPress($event)"
+            required>
+          <button 
+            type="button" 
+            class="btn-toggle-password" 
+            (click)="togglePasswordVisibility()"
+            [disabled]="loading"
+            aria-label="Mostrar/Ocultar contraseña">
+            <i [class]="showPassword ? 'icon-eye-slash' : 'icon-eye'"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Help Text -->
+      <div class="help-section mb-4">
+        <a href="#" class="help-link">
+          <i class="icon-help"></i> ¿Olvidó su contraseña?
+        </a>
+      </div>
+
+      <!-- Login Button -->
+      <button 
+        type="submit" 
+        class="btn btn-gradient-primary btn-lg w-100 fw-bold" 
+        [disabled]="loading">
+        <span *ngIf="!loading">Ingresar</span>
+        <span *ngIf="loading">
+          <i class="spinner-icon"></i> Verificando credenciales...
+        </span>
+      </button>
+
+      <!-- Registration Button -->
+      <button 
+        type="button"
+        routerLink="/register" 
+        class="btn btn-outline-secondary btn-lg w-100 fw-bold mt-3"
+        style="border: 2px solid #6c757d; color: #6c757d;">
+        Crear nueva cuenta
+      </button>
+    </form>
+
+      <!-- Footer Section -->
+      <div class="management-footer">
+        <p>¿Necesitas ayuda?</p>
+        <a href="#" class="support-link">
+          <i class="icon-support"></i> Contacta con el área de soporte
+        </a>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- Background Decoration -->
+  <div class="background-decoration"></div>
+</div>

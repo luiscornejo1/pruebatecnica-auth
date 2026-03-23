@@ -1,0 +1,403 @@
+<div class="auth-container">
+  <!-- PANTALLA DE REGISTRO NORMAL -->
+  <div *ngIf="!registrationSuccess" class="auth-box auth-box-register">
+    <div class="auth-header">
+      <div class="icon-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+          <path d="M18 9 L22 13 M22 9 L18 13"></path>
+        </svg>
+      </div>
+      <h1>Crear Cuenta</h1>
+      <p>Completa el formulario para registrarte</p>
+    </div>
+
+    <div *ngIf="error" class="alert alert-warning alert-dismissible fade show" role="alert">
+      <strong>Error:</strong> {{ error }}
+      <button type="button" class="btn-close" (click)="error = ''" aria-label="Close"></button>
+    </div>
+
+    <div *ngIf="success" class="alert alert-success alert-dismissible fade show" role="alert">
+      {{ success }}
+    </div>
+
+    <form (ngSubmit)="register()" class="needs-validation">
+      <!-- SECTION: CREDENCIALES BÁSICAS -->
+      <div class="form-section mb-4">
+        <h5 class="section-title mb-3">Credenciales</h5>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="document" class="form-label fw-bold">Documento</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="document" 
+                [(ngModel)]="formData.document" 
+                name="document"
+                placeholder="Nº de documento" 
+                [disabled]="loading"
+                required>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="documentType" class="form-label fw-bold">Tipo de Documento</label>
+              <select 
+                class="form-control" 
+                id="documentType" 
+                [(ngModel)]="formData.documentType" 
+                name="documentType"
+                [disabled]="loading">
+                <option value="Cédula">Cédula</option>
+                <option value="Pasaporte">Pasaporte</option>
+                <option value="CE">Carné de Extranjería</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="username" class="form-label fw-bold">Usuario</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="username" 
+            [(ngModel)]="formData.username" 
+            name="username"
+            placeholder="Nombre de usuario" 
+            [disabled]="loading"
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-bold">Email Principal</label>
+          <input 
+            type="email" 
+            class="form-control" 
+            id="email" 
+            [(ngModel)]="formData.email" 
+            name="email"
+            placeholder="correo@ejemplo.com" 
+            [disabled]="loading"
+            required>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="password" class="form-label fw-bold">Contraseña</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                [(ngModel)]="formData.password" 
+                name="password"
+                placeholder="Contraseña segura" 
+                [disabled]="loading"
+                required>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label fw-bold">Confirmar Contraseña</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="confirmPassword" 
+                [(ngModel)]="formData.confirmPassword" 
+                name="confirmPassword"
+                placeholder="Confirma tu contraseña" 
+                [disabled]="loading"
+                required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- SECTION: INFORMACIÓN PERSONAL -->
+      <div class="form-section mb-4">
+        <h5 class="section-title mb-3">Información Personal</h5>
+        
+        <div class="mb-3">
+          <label for="fullName" class="form-label fw-bold">Nombre Completo</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="fullName" 
+            [(ngModel)]="formData.fullName" 
+            name="fullName"
+            placeholder="Tu nombre completo" 
+            [disabled]="loading"
+            required>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4">
+            <div class="mb-3">
+              <label for="firstName" class="form-label fw-bold">Nombres</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="firstName" 
+                [(ngModel)]="formData.firstName" 
+                name="firstName"
+                placeholder="Tu nombre" 
+                [disabled]="loading">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mb-3">
+              <label for="firstLastName" class="form-label fw-bold">Primer Apellido</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="firstLastName" 
+                [(ngModel)]="formData.firstLastName" 
+                name="firstLastName"
+                placeholder="Primer apellido" 
+                [disabled]="loading">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mb-3">
+              <label for="secondLastName" class="form-label fw-bold">Segundo Apellido</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="secondLastName" 
+                [(ngModel)]="formData.secondLastName" 
+                name="secondLastName"
+                placeholder="Segundo apellido" 
+                [disabled]="loading">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="gender" class="form-label fw-bold">Sexo</label>
+              <select 
+                class="form-control" 
+                id="gender" 
+                [(ngModel)]="formData.gender" 
+                name="gender"
+                [disabled]="loading">
+                <option value="">Selecciona...</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="dateOfBirth" class="form-label fw-bold">Fecha de Nacimiento</label>
+              <input 
+                type="date" 
+                class="form-control" 
+                id="dateOfBirth" 
+                [(ngModel)]="formData.dateOfBirth" 
+                name="dateOfBirth"
+                [disabled]="loading">
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="nationality" class="form-label fw-bold">Nacionalidad</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="nationality" 
+            [(ngModel)]="formData.nationality" 
+            name="nationality"
+            placeholder="Tu nacionalidad" 
+            [disabled]="loading">
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- SECTION: INFORMACIÓN DE CONTACTO -->
+      <div class="form-section mb-4">
+        <h5 class="section-title mb-3">Información de Contacto</h5>
+        
+        <div class="mb-3">
+          <label for="secondaryEmail" class="form-label fw-bold">Email Secundario (Opcional)</label>
+          <input 
+            type="email" 
+            class="form-control" 
+            id="secondaryEmail" 
+            [(ngModel)]="formData.secondaryEmail" 
+            name="secondaryEmail"
+            placeholder="correo.secundario@ejemplo.com" 
+            [disabled]="loading">
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="phone" class="form-label fw-bold">Teléfono Móvil</label>
+              <input 
+                type="tel" 
+                class="form-control" 
+                id="phone" 
+                [(ngModel)]="formData.phone" 
+                name="phone"
+                placeholder="+51 999 999 999" 
+                [disabled]="loading">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="secondaryPhone" class="form-label fw-bold">Teléfono Secundario (Opcional)</label>
+              <input 
+                type="tel" 
+                class="form-control" 
+                id="secondaryPhone" 
+                [(ngModel)]="formData.secondaryPhone" 
+                name="secondaryPhone"
+                placeholder="+51 999 999 999" 
+                [disabled]="loading">
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="secondaryPhoneType" class="form-label fw-bold">Tipo de Teléfono Secundario</label>
+          <select 
+            class="form-control" 
+            id="secondaryPhoneType" 
+            [(ngModel)]="formData.secondaryPhoneType" 
+            name="secondaryPhoneType"
+            [disabled]="loading">
+            <option value="">Selecciona...</option>
+            <option value="Casa">Casa</option>
+            <option value="Oficina">Oficina</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- SECTION: INFORMACIÓN LABORAL -->
+      <div class="form-section mb-4">
+        <h5 class="section-title mb-3">Información Laboral</h5>
+        
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="position" class="form-label fw-bold">Puesto</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="position" 
+                [(ngModel)]="formData.position" 
+                name="position"
+                placeholder="Tu puesto" 
+                [disabled]="loading">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="department" class="form-label fw-bold">Departamento</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="department" 
+                [(ngModel)]="formData.department" 
+                name="department"
+                placeholder="Tu departamento" 
+                [disabled]="loading">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="contractType" class="form-label fw-bold">Tipo de Contratación</label>
+              <select 
+                class="form-control" 
+                id="contractType" 
+                [(ngModel)]="formData.contractType" 
+                name="contractType"
+                [disabled]="loading">
+                <option value="">Selecciona...</option>
+                <option value="CAS">CAS</option>
+                <option value="Permanente">Permanente</option>
+                <option value="Temporal">Temporal</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="contractDate" class="form-label fw-bold">Fecha de Contratación</label>
+              <input 
+                type="date" 
+                class="form-control" 
+                id="contractDate" 
+                [(ngModel)]="formData.contractDate" 
+                name="contractDate"
+                [disabled]="loading">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-gradient-primary w-100 fw-bold mt-4" [disabled]="loading">
+        {{ loading ? 'Registrando...' : 'Registrarse' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>¿Ya tienes cuenta? <a routerLink="/user-management" class="text-decoration-none">Inicia sesión aquí</a></p>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+  <div *ngIf="registrationSuccess" class="auth-box" style="border: 2px solid #0066ff; border-radius: 8px; min-height: 500px;">
+    <div style="text-align: center; padding: 50px 30px;">
+      <!-- Header -->
+      <div style="margin-bottom: 40px;">
+        <div style="font-size: 64px; margin-bottom: 20px;">🚀</div>
+        <h1 style="color: #333; font-size: 32px; margin: 0 0 10px 0; font-weight: 600;">
+          ¡Bienvenida, {{ firstName }}!
+        </h1>
+      </div>
+
+      <!-- Message -->
+      <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+        <p style="margin: 0; font-size: 16px; color: #666; line-height: 1.6;">
+          Su cuenta en el aplicativo X está activada.
+        </p>
+        <p style="margin: 10px 0 0 0; font-size: 16px; color: #666;">
+          Ya puede iniciar sesión.
+        </p>
+      </div>
+
+      <!-- Button -->
+      <button 
+        (click)="goToLogin()" 
+        style="
+          background: #0066ff;
+          color: white;
+          border: none;
+          padding: 12px 40px;
+          font-size: 16px;
+          font-weight: 600;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: background 0.3s;">
+        Iniciar sesión
+      </button>
+    </div>
+  </div>
+</div>

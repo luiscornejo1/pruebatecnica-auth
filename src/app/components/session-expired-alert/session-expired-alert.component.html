@@ -1,0 +1,9 @@
+<div class="alert-container" *ngIf="isVisible">
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <div class="alert-content">
+      <strong>⏱️ Sesión Expirada</strong>
+      <span>Su sesión ha expirado por inactividad. Por favor, inicie sesión nuevamente.</span>
+    </div>
+    <button type="button" class="btn-close" (click)="closeAlert()" aria-label="Close"></button>
+  </div>
+</div>

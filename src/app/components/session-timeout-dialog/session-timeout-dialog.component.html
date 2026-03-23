@@ -1,0 +1,57 @@
+<div class="session-timeout-overlay" *ngIf="isVisible">
+  <div class="session-timeout-dialog">
+    <!-- Contenido del countdown (cuando aún no expira) -->
+    <ng-container *ngIf="!isSessionExpired">
+      <div class="dialog-header">
+        <h2>Su sesión está a punto de expirar</h2>
+      </div>
+
+      <div class="dialog-content">
+        <div class="warning-icon">⚠️</div>
+        
+        <p class="warning-message">
+          Por seguridad, su sesión expirará en breve. Por favor, haga clic en "Extender sesión" para continuar o inicie sesión nuevamente.
+        </p>
+
+        <div class="timer-section">
+          <p class="timer-label">Su sesión expirará en</p>
+          <div class="timer-display">
+            {{ getFormattedTime() }}
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn btn-outline-secondary" (click)="performLogout()">
+          Cerrar sesión ahora
+        </button>
+        <button class="btn btn-primary" (click)="extendSession()">
+          Extender sesión
+        </button>
+      </div>
+    </ng-container>
+
+    <!-- Contenido de sesión expirada -->
+    <ng-container *ngIf="isSessionExpired">
+      <div class="dialog-header" style="background-color: #dc3545;">
+        <h2>Sesión Expirada</h2>
+      </div>
+
+      <div class="dialog-content">
+        <div class="warning-icon" style="font-size: 48px;">❌</div>
+        
+        <p class="warning-message" style="color: #dc3545; font-weight: 600;margin-top: 20px;">
+          Su sesión ha expirado por inactividad.
+        </p>
+        
+        <p class="warning-message">
+          Por favor, inicie sesión nuevamente.
+        </p>
+      </div>
+
+      <div class="dialog-footer">
+        <p style="text-align: center; color: #999; font-size: 12px;">Redirigiendo al login...</p>
+      </div>
+    </ng-container>
+  </div>
+</div>

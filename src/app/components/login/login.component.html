@@ -1,0 +1,56 @@
+<div class="auth-container">
+  <div class="auth-box">
+    <div class="auth-header">
+      <div class="icon-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+      <h1>¡Bienvenido!</h1>
+      <p>Ingresa tus credenciales para acceder</p>
+    </div>
+
+    <div *ngIf="error" class="alert alert-warning alert-dismissible fade show" role="alert">
+      <strong>Error:</strong> {{ error }}
+      <button type="button" class="btn-close" (click)="error = ''" aria-label="Close"></button>
+    </div>
+
+    <form (ngSubmit)="login()" class="needs-validation">
+      <div class="mb-3">
+        <label for="username" class="form-label fw-bold">Usuario</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="username" 
+          [(ngModel)]="username" 
+          name="username"
+          placeholder="Ingresa tu usuario" 
+          [disabled]="loading"
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label fw-bold">Contraseña</label>
+        <input 
+          type="password" 
+          class="form-control" 
+          id="password" 
+          [(ngModel)]="password" 
+          name="password"
+          placeholder="Ingresa tu contraseña" 
+          [disabled]="loading"
+          required>
+      </div>
+
+      <button type="submit" class="btn btn-gradient-primary w-100 fw-bold" [disabled]="loading">
+        {{ loading ? 'Iniciando sesión...' : 'Iniciar Sesión' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>¿No tienes cuenta? <a routerLink="/register" class="text-decoration-none">Regístrate aquí</a></p>
+    </div>
+  </div>
+</div>
+

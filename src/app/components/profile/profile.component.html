@@ -1,0 +1,330 @@
+<div class="profile-container" *ngIf="!isLoading && user">
+  <div class="profile-header">
+    <div class="breadcrumb">
+      <span>Perfil de usuario</span>
+    </div>
+    <h1 class="profile-title">Perfil de usuario</h1>
+  </div>
+
+  <!-- User Card Header -->
+  <div class="card shadow-sm border-0 mb-4 user-card-header">
+    <div class="card-body p-4">
+      <div class="d-flex align-items-start gap-4 justify-content-between">
+        <div class="d-flex align-items-start gap-4">
+          <div class="avatar-large">{{ getInitials() }}</div>
+          <div>
+            <h2 class="mb-1">
+              {{ user.firstLastName }} {{ user.secondLastName }}
+            </h2>
+            <p class="text-muted mb-2">@{{ user.username }}</p>
+            <p class="text-muted mb-3">{{ user.position || 'Sin especificar' }}</p>
+            <span class="badge" [class]="user.isActive ? 'bg-success' : 'bg-danger'">
+              {{ user.isActive ? 'Activo' : 'Inactivo' }}
+            </span>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button 
+            *ngIf="!isEditing" 
+            (click)="toggleEdit()"
+            class="btn btn-sm btn-outline-primary"
+          >
+            ✏️ Editar
+          </button>
+          <button 
+            *ngIf="isEditing" 
+            (click)="saveProfile()"
+            class="btn btn-sm btn-success"
+          >
+            Guardar
+          </button>
+          <button 
+            *ngIf="isEditing" 
+            (click)="toggleEdit()"
+            class="btn btn-sm btn-secondary"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="row">
+    <!-- Left Column -->
+    <div class="col-lg-6">
+      <!-- Nombres -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light border-0 pb-3">
+          <h5 class="mb-0">Nombres</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label small text-muted">Nombres</label>
+            <div *ngIf="!isEditing" class="form-value">{{ user.firstName || 'No especificado' }}</div>
+            <input 
+              *ngIf="isEditing"
+              type="text" 
+              class="form-control"
+              [(ngModel)]="editFormData.firstName"
+              placeholder="Nombre(s)"
+            />
+          </div>
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Primer Apellido</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.firstLastName || 'No especificado' }}</div>
+              <input 
+                *ngIf="isEditing"
+                type="text" 
+                class="form-control"
+                [(ngModel)]="editFormData.firstLastName"
+                placeholder="Primer Apellido"
+              />
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Segundo Apellido</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.secondLastName || 'No especificado' }}</div>
+              <input 
+                *ngIf="isEditing"
+                type="text" 
+                class="form-control"
+                [(ngModel)]="editFormData.secondLastName"
+                placeholder="Segundo Apellido"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipo de Documento de Identidad -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light border-0 pb-3">
+          <h5 class="mb-0">Tipo de Documento de Identidad</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Tipo de Documento</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.documentType || 'No especificado' }}</div>
+              <select 
+                *ngIf="isEditing"
+                class="form-select"
+                [(ngModel)]="editFormData.documentType"
+              >
+                <option value="">Seleccionar...</option>
+                <option *ngFor="let type of documentTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">N° de Documento de Identidad</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.document || 'No especificado' }}</div>
+              <input 
+                *ngIf="isEditing"
+                type="text" 
+                class="form-control"
+                [(ngModel)]="editFormData.document"
+                placeholder="N° Documento"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Información Personal -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light border-0 pb-3">
+          <h5 class="mb-0">Información Personal</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Fecha de Nacimiento</label>
+              <div *ngIf="!isEditing" class="form-value">
+                {{ user.dateOfBirth ? (user.dateOfBirth | date:'dd/MM/yyyy') : 'No especificado' }}
+              </div>
+              <input 
+                *ngIf="isEditing"
+                type="date" 
+                class="form-control"
+                [(ngModel)]="editFormData.dateOfBirth"
+              />
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Nacionalidad</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.nationality || 'No especificado' }}</div>
+              <input 
+                *ngIf="isEditing"
+                type="text" 
+                class="form-control"
+                [(ngModel)]="editFormData.nationality"
+                placeholder="Nacionalidad"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Sexo</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.gender || 'No especificado' }}</div>
+              <select 
+                *ngIf="isEditing"
+                class="form-select"
+                [(ngModel)]="editFormData.gender"
+              >
+                <option value="">Seleccionar...</option>
+                <option *ngFor="let gen of genderOptions" [value]="gen">{{ gen }}</option>
+              </select>
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Correo electrónico principal</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.email || 'No especificado' }}</div>
+              <input 
+                *ngIf="isEditing"
+                type="email" 
+                class="form-control"
+                [(ngModel)]="editFormData.email"
+                placeholder="Email"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-lg-6">
+      <!-- Información de Contacto -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light border-0 pb-3">
+          <h5 class="mb-0">Información de Contacto</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label small text-muted">Correo electrónico secundario (Opcional)</label>
+            <div *ngIf="!isEditing" class="form-value">{{ user.secondaryEmail || 'No especificado' }}</div>
+            <input 
+              *ngIf="isEditing"
+              type="email" 
+              class="form-control"
+              [(ngModel)]="editFormData.secondaryEmail"
+              placeholder="Email Secundario"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small text-muted">Teléfono Movil</label>
+            <div *ngIf="!isEditing" class="form-value">{{ user.phone || 'No especificado' }}</div>
+            <input 
+              *ngIf="isEditing"
+              type="tel" 
+              class="form-control"
+              [(ngModel)]="editFormData.phone"
+              placeholder="Teléfono Movil"
+            />
+          </div>
+          <div class="row">
+            <div class="col-8 mb-3">
+              <label class="form-label small text-muted">Teléfono secundario (Opcional)</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.secondaryPhone || 'No especificado' }}</div>
+              <input 
+                *ngIf="isEditing"
+                type="tel" 
+                class="form-control"
+                [(ngModel)]="editFormData.secondaryPhone"
+                placeholder="Teléfono Secundario"
+              />
+            </div>
+            <div class="col-4 mb-3">
+              <label class="form-label small text-muted">Tipo</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.secondaryPhoneType || '-' }}</div>
+              <select 
+                *ngIf="isEditing"
+                class="form-select form-select-sm"
+                [(ngModel)]="editFormData.secondaryPhoneType"
+              >
+                <option value="">Seleccionar</option>
+                <option *ngFor="let type of phoneTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsabilidades -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light border-0 pb-3">
+          <h5 class="mb-0">Responsabilidades</h5>
+        </div>
+        <div class="card-body">
+          <p class="text-muted">Sección en construcción...</p>
+        </div>
+      </div>
+
+      <!-- Información Laboral -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light border-0 pb-3">
+          <h5 class="mb-0">Información Laboral</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Tipo de Contratación</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.contractType || 'No especificado' }}</div>
+              <select 
+                *ngIf="isEditing"
+                class="form-select"
+                [(ngModel)]="editFormData.contractType"
+              >
+                <option value="">Seleccionar...</option>
+                <option *ngFor="let type of contractTypes" [value]="type">{{ type }}</option>
+              </select>
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Fecha de Contratación</label>
+              <div *ngIf="!isEditing" class="form-value">
+                {{ user.contractDate ? (user.contractDate | date:'dd/MM/yyyy') : 'No especificado' }}
+              </div>
+              <input 
+                *ngIf="isEditing"
+                type="date" 
+                class="form-control"
+                [(ngModel)]="editFormData.contractDate"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Puesto</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.position || 'No especificado' }}</div>
+              <input 
+                *ngIf="isEditing"
+                type="text" 
+                class="form-control"
+                [(ngModel)]="editFormData.position"
+                placeholder="Puesto"
+              />
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label small text-muted">Departamento</label>
+              <div *ngIf="!isEditing" class="form-value">{{ user.department || 'No especificado' }}</div>
+              <input 
+                *ngIf="isEditing"
+                type="text" 
+                class="form-control"
+                [(ngModel)]="editFormData.department"
+                placeholder="Departamento"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="text-center py-5">
+  <div class="spinner-border text-primary mb-3" role="status">
+    <span class="visually-hidden">Cargando...</span>
+  </div>
+  <p class="text-muted">Cargando perfil...</p>
+</div>

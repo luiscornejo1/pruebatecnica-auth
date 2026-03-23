@@ -1,0 +1,247 @@
+<div class="dashboard-wrapper">
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-gradient sticky-top">
+    <div class="container-fluid">
+      <span class="navbar-brand fw-bold">🔐 Sistema de Autenticación</span>
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-success">En línea</span>
+        <span class="text-white">{{ user?.username }}</span>
+        <button (click)="logout()" class="btn btn-outline-light btn-sm">
+          Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="user-card">
+          <div class="avatar-small">{{ getInitials() }}</div>
+          <div>
+            <h6 class="mb-0">{{ user?.fullName || user?.username }}</h6>
+            <small class="text-muted">@{{ user?.username }}</small>
+          </div>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <button
+            class="sidebar-item"
+            [class.active]="activeSection === 'profile'"
+            (click)="setActiveSection('profile')"
+          >
+            <span class="icon">👤</span>
+            <span class="label">Mi Perfil</span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="sidebar-item"
+            [class.active]="activeSection === 'documents'"
+            (click)="setActiveSection('documents')"
+          >
+            <span class="icon">📄</span>
+            <span class="label">Documentos</span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="sidebar-item"
+            [class.active]="activeSection === 'settings'"
+            (click)="setActiveSection('settings')"
+          >
+            <span class="icon">⚙️</span>
+            <span class="label">Configuración</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary mb-3" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="text-muted">Cargando perfil...</p>
+      </div>
+
+      <div *ngIf="error" class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>Error:</strong> {{ error }}
+        <button type="button" class="btn-close" (click)="error = ''" aria-label="Close"></button>
+      </div>
+
+      <!-- Profile Section - Integrated Profile Component -->
+      <div *ngIf="!loading && user && activeSection === 'profile'" class="section-profile">
+        <div class="profile-section-header">
+          <h2 class="mb-1">{{ user.firstLastName }} {{ user.secondLastName }}</h2>
+          <p class="text-muted mb-0">@{{ user.username }}</p>
+        </div>
+
+        <div class="row mt-4">
+          <!-- Left Column -->
+          <div class="col-lg-6">
+            <!-- Nombres -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-light border-0 pb-3">
+                <h5 class="mb-0">Nombres</h5>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <small class="text-muted d-block mb-2">Nombres</small>
+                  <strong>{{ user.firstName || 'No especificado' }}</strong>
+                </div>
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Primer Apellido</small>
+                    <strong>{{ user.firstLastName || 'No especificado' }}</strong>
+                  </div>
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Segundo Apellido</small>
+                    <strong>{{ user.secondLastName || 'No especificado' }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tipo de Documento de Identidad -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-light border-0 pb-3">
+                <h5 class="mb-0">Tipo de Documento de Identidad</h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Tipo de Documento</small>
+                    <strong>{{ user.documentType || 'No especificado' }}</strong>
+                  </div>
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">N° de Documento de Identidad</small>
+                    <strong>{{ user.document || 'No especificado' }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Información Personal -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-light border-0 pb-3">
+                <h5 class="mb-0">Información Personal</h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Fecha de Nacimiento</small>
+                    <strong>{{ user.dateOfBirth ? (user.dateOfBirth | date:'dd/MM/yyyy') : 'No especificado' }}</strong>
+                  </div>
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Nacionalidad</small>
+                    <strong>{{ user.nationality || 'No especificado' }}</strong>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Sexo</small>
+                    <strong>{{ user.gender || 'No especificado' }}</strong>
+                  </div>
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Correo electrónico principal</small>
+                    <strong>{{ user.email || 'No especificado' }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-lg-6">
+            <!-- Información de Contacto -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-light border-0 pb-3">
+                <h5 class="mb-0">Información de Contacto</h5>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <small class="text-muted d-block mb-2">Correo electrónico secundario (Opcional)</small>
+                  <strong>{{ user.secondaryEmail || 'No especificado' }}</strong>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted d-block mb-2">Teléfono Movil</small>
+                  <strong>{{ user.phone || 'No especificado' }}</strong>
+                </div>
+                <div class="row">
+                  <div class="col-8 mb-3">
+                    <small class="text-muted d-block mb-2">Teléfono secundario (Opcional)</small>
+                    <strong>{{ user.secondaryPhone || 'No especificado' }}</strong>
+                  </div>
+                  <div class="col-4 mb-3">
+                    <small class="text-muted d-block mb-2">Tipo</small>
+                    <strong>{{ user.secondaryPhoneType || '-' }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Información Laboral -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-light border-0 pb-3">
+                <h5 class="mb-0">Información Laboral</h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Tipo de Contratación</small>
+                    <strong>{{ user.contractType || 'No especificado' }}</strong>
+                  </div>
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Fecha de Contratación</small>
+                    <strong>{{ user.contractDate ? (user.contractDate | date:'dd/MM/yyyy') : 'No especificado' }}</strong>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Puesto</small>
+                    <strong>{{ user.position || 'No especificado' }}</strong>
+                  </div>
+                  <div class="col-6 mb-3">
+                    <small class="text-muted d-block mb-2">Departamento</small>
+                    <strong>{{ user.department || 'No especificado' }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents Section (Placeholder) -->
+      <div *ngIf="!loading && activeSection === 'documents'" class="section-documents">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-light border-0">
+            <h5 class="mb-0">📄 Mis Documentos</h5>
+          </div>
+          <div class="card-body">
+            <p class="text-muted">Sección de documentos en construcción...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Section (Placeholder) -->
+      <div *ngIf="!loading && activeSection === 'settings'" class="section-settings">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-light border-0">
+            <h5 class="mb-0">⚙️ Configuración</h5>
+          </div>
+          <div class="card-body">
+            <p class="text-muted">Sección de configuración en construcción...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+

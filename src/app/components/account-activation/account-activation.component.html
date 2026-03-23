@@ -1,0 +1,97 @@
+<div class="activation-container">
+  <div class="activation-box" style="border: 2px solid #0066ff; border-radius: 8px; min-height: 500px;">
+    <!-- LOADING STATE -->
+    <div *ngIf="loading" style="display: flex; justify-content: center; align-items: center; min-height: 400px; flex-direction: column;">
+      <div style="font-size: 48px; margin-bottom: 20px; animation: spin 1s linear infinite;">⏳</div>
+      <p style="font-size: 18px; color: #666;">Verificando activación de cuenta...</p>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div *ngIf="!loading && activationSuccess" style="text-align: center; padding: 50px 30px;">
+      <!-- Header -->
+      <div style="margin-bottom: 40px;">
+        <div style="font-size: 64px; margin-bottom: 20px; color: #ff6b6b;">🚀</div>
+        <h1 style="color: #333; font-size: 32px; margin: 0 0 10px 0; font-weight: 600;">
+          ¡Bienvenida, {{ userName }}!
+        </h1>
+      </div>
+
+      <!-- Message -->
+      <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+        <p style="margin: 0; font-size: 16px; color: #666; line-height: 1.6;">
+          Su cuenta en el aplicativo X está activada.
+        </p>
+        <p style="margin: 10px 0 0 0; font-size: 16px; color: #666;">
+          Ya puede iniciar sesión.
+        </p>
+      </div>
+
+      <!-- Button -->
+      <button 
+        (click)="goToLogin()" 
+        style="
+          background: #0066ff;
+          color: white;
+          border: none;
+          padding: 12px 40px;
+          font-size: 16px;
+          font-weight: 600;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: background 0.3s;">
+        Iniciar sesión
+      </button>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div *ngIf="!loading && activationError" style="display: flex; justify-content: center; align-items: center; min-height: 400px; flex-direction: column; padding: 30px;">
+      <div style="font-size: 64px; margin-bottom: 20px; color: #dc3545;">❌</div>
+      <h2 style="color: #333; margin-bottom: 10px;">Error de Activación</h2>
+      <p style="color: #666; margin-bottom: 30px; max-width: 400px;">
+        {{ errorMessage }}
+      </p>
+      <button 
+        (click)="goToLogin()" 
+        style="
+          background: #0066ff;
+          color: white;
+          border: none;
+          padding: 12px 40px;
+          font-size: 16px;
+          font-weight: 600;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: background 0.3s;">
+        Volver a Inicio de Sesión
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .activation-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+  }
+
+  .activation-box {
+    background: white;
+    max-width: 600px;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>
